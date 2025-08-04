@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GoldBot Signal Dashboard</title>
+    <style>
+        body { background: #111; color: #eee; font-family: Arial; text-align: center; }
+        h1 { color: gold; margin-top: 10px; }
+        .charts { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 20px; }
+        iframe { border: none; width: 440px; height: 360px; }
+        #signal-box { margin-top: 25px; font-size: 16px; background: #222; padding: 10px; border-radius: 8px; width: 70%; margin-left: auto; margin-right: auto; }
+    </style>
+</head>
+<body>
+    <h1>📡 GoldBot Local Signals</h1>
+    <div id="signal-box">Loading...</div>
+    <div class="charts">
+        <div><h3>XAUUSD</h3><iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA:XAUUSD&interval=15&theme=dark"></iframe></div>
+        <div><h3>GBPUSD</h3><iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA:GBPUSD&interval=15&theme=dark"></iframe></div>
+        <div><h3>EURUSD</h3><iframe src="https://s.tradingview.com/widgetembed/?symbol=OANDA:EURUSD&interval=15&theme=dark"></iframe></div>
+        <div><h3>BTCUSD</h3><iframe src="https://s.tradingview.com/widgetembed/?symbol=BINANCE:BTCUSDT&interval=15&theme=dark"></iframe></div>
+    </div>
+    <script>
+        function refreshSignal() {
+            fetch('/latest')
+                .then(r => r.json())
+                .then(data => {
+                    let box = document.getElementById('signal-box');
+                    box.innerHTML = `<strong>${data.timestamp || 'N/A'}</strong><br>
+                                     <strong>Symbol:</strong> ${data.symbol || 'N/A'} <br>
+                                     <strong>Action:</strong> ${data.action || 'None'} <br>
+                                     <strong>Source:</strong> <a href="${data.source}" target="_blank">news</a>`;
+                });
+        }
+        refreshSignal();
+        setInterval(refreshSignal, 60000);
+    </script>
+</body>
+</html>
